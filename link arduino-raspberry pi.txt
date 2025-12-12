@@ -1,0 +1,11 @@
+Comment l’utiliser
+-Téléverse sur l’Arduino Nano (lib ArduinoJson à installer via Library Manager).
+-Branche l’Arduino au Raspberry Pi (ou PC) en USB et vérifie le port (/dev/ttyUSB0, COM3, etc.).
+-Dans lastttt_clean.py, assure-toi que self.serial_port correspond à ce port.
+ 
+Lance ton interface. Lorsqu’un humain est détecté, stop est envoyé ; lorsqu’un obstacle non humain apparaît, avoid est envoyé et le robot tourne (direction alternée). Après la durée demandée, il repasse en marche avant.
+
+Tu peux enrichir :
+-Ajouter un retour JSON avec les ticks ou les vitesses pour télémétrie.
+-Mettre en place une vraie boucle PID en utilisant ticksLeft/Right.
+-Gérer un watchdog : si aucun message reçu depuis X secondes, faire stopRobot() automatiquement.
